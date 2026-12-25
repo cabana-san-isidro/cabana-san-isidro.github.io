@@ -406,7 +406,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
   <button id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="enlaces"><i></i><i></i><i></i></button>
   <nav class="enlaces" id="enlaces" aria-label="Secciones">
     <a href="#fotos">Fotos</a><a href="#casa">La casa</a><a href="#precios">Precios</a><a href="#eventos">Eventos</a><a href="#reservar">Fechas</a><a href="#resenas">Reseñas</a><a href="#ubicacion">Ubicación</a>
-    <a class="btn oro" data-wa href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn oro" data-ir-disponibilidad href="#reservar">WhatsApp</a>
   </nav>
 </div></header>
 
@@ -418,7 +418,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
     <h1 class="rv" style="--i:1">Cabaña<br><em>San Isidro</em></h1>
     <p class="sub rv" style="--i:2">Casa con alberca climatizada en Xochimilco, al sur de la Ciudad de México.</p>
     <div class="acciones rv" style="--i:3">
-      <a class="btn oro" data-wa href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Reservar por WhatsApp</a>
+      <a class="btn oro" data-ir-disponibilidad href="#reservar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Reservar por WhatsApp</a>
       <a class="btn cristal" href="#reservar">Ver fechas disponibles</a>
     </div>
     <dl class="datos rv" style="--i:4">
@@ -450,6 +450,67 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
   <h2 class="rv">Conoce <em>la casa</em></h2>
   <div class="mosaico" id="mosaico"></div>
 </div></section>
+
+  <section id="reservar"><div class="cont">
+  <p class="ojo rv">Disponibilidad</p>
+  <h2 class="rv">Elige <em>tus fechas</em></h2>
+  <p class="intro rv">Selecciona tus días y el número de personas. El total se calcula solo y nos lo envías por WhatsApp para confirmar.</p>
+
+  <div class="admin" id="admin" hidden>
+    <h3>Modo administrador</h3>
+    <div id="infoHoja" hidden>
+      <p>Tus fechas vienen de tu hoja de Google. Para ocupar o liberar una noche, cámbiala en tu hoja.</p>
+      <p id="estadoHoja" role="status"></p>
+      <div class="acciones"><button class="btn verde" id="releer">Leer mi hoja otra vez</button><button class="btn borde" id="salirHoja">Salir</button></div>
+    </div>
+    <div id="infoManual">
+      <p>Toca una fecha para marcarla como ocupada o disponible. Se guarda al instante <b>solo en este navegador</b>.</p>
+      <p style="margin:0"><b id="pendientes" role="status"></b></p>
+      <div class="acciones">
+        <button class="btn verde" id="copiar">Copiar lista de fechas</button>
+        <button class="btn borde" id="descargar">Descargar página actualizada</button>
+        <button class="btn borde" id="deshacer">Deshacer cambios</button>
+        <button class="btn borde" id="salirAdmin">Salir</button>
+      </div>
+      <p class="nota" id="avisoAdmin" role="status"></p>
+      <textarea id="codigo" readonly hidden aria-label="Lista de fechas ocupadas para pegar en el código"></textarea>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="caja tarj rv">
+      <div class="modos" id="modos" role="group" aria-label="Tipo de reservación">
+        <button data-modo="noche" aria-pressed="true">Hospedaje</button><button data-modo="dia" aria-pressed="false">Tardeada</button>
+      </div>
+      <div class="cal-nav">
+        <button id="mesAnt" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="ayuda" id="ayuda" role="status"></p>
+        <button id="mesSig" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <p class="aviso-hoja" id="avisoHoja" role="status" hidden></p>
+      <div class="meses" id="meses"></div>
+      <div class="leyenda-cal"><span><i></i>Disponible</span><span><i class="o"></i>No disponible</span><span><i class="s"></i>Tu selección</span></div>
+    </div>
+    <div class="resumen osc" id="resumen">
+      <h3>Tu reservación</h3>
+      <div class="fechas">
+        <div><small>Entrada</small><b id="vEntrada"></b><small id="hEntrada"></small></div>
+        <div><small>Salida</small><b id="vSalida"></b><small id="hSalida"></small></div>
+      </div>
+      <div class="personas"><label for="personas">Personas</label>
+        <div class="paso"><button id="menos" aria-label="Quitar una persona">−</button>
+          <input id="personas" type="number" inputmode="numeric" min="1" value="2">
+          <button id="mas" aria-label="Agregar una persona">+</button></div></div>
+      <p class="nota" id="notaPersonas"></p>
+      <div class="cuenta" id="cuenta" aria-live="polite"></div>
+      <a class="btn oro" id="reservarWa" href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Reservar por WhatsApp</a>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="borrar" id="borrar" hidden>Borrar fechas</button>
+      <p class="nota">Tu fecha queda apartada cuando te confirmemos por WhatsApp y recibamos tu anticipo.</p>
+    </div>
+  </div>
+</div></section>
+
 
 <style>
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,96px);align-items:center}
@@ -559,7 +620,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
     <div><h3>Cómo se reserva</h3>
       <p>Apartas tu fecha con el <b><span data-v="anticipo"></span> de anticipo</b> y liquidas el resto al llegar a la casa.</p>
       <p>Para tu tranquilidad, antes de pagar puedes <b>visitar la propiedad</b> o <b>conocerla por videollamada</b>.</p>
-      <a class="btn verde" id="waVisita" target="_blank" rel="noopener" href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F">Pedir visita o videollamada</a></div>
+      <a data-ir-disponibilidad class="btn verde" id="waVisita" href="#reservar">Pedir visita o videollamada</a></div>
     <dl><div><dt><b>Limpieza</b>Cargo único por reservación</dt><dd data-p="limpieza"></dd></div>
       <div><dt><b>Depósito de garantía</b>Se entrega al llegar y se devuelve a la salida, siempre que no haya desperfectos, daños o blancos sucios o mojados</dt><dd data-p="deposito"></dd></div></dl>
   </div>
@@ -570,7 +631,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
   <div class="cont"><div class="vidrio rv">
     <p class="ojo">Eventos</p><h2>¿Planeas <em>un evento?</em></h2>
     <p>Cuéntanos qué vas a celebrar, la fecha y cuántas personas serían, y te damos información por WhatsApp.</p>
-    <a class="btn oro" id="waEventos" target="_blank" rel="noopener" href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F">Solicitar información para eventos</a>
+    <a data-ir-disponibilidad class="btn oro" id="waEventos" href="#reservar">Solicitar información para eventos</a>
   </div></div>
 </section>
 
@@ -633,66 +694,6 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
 @media(max-width:1100px){.panel{grid-template-columns:1fr}.resumen{position:static}}
 @media(max-width:700px){.caja{padding:20px 10px}.meses{grid-template-columns:1fr}.mes:nth-child(2){display:none}.cont:has(>.panel){width:calc(100% - 24px)}}
 </style>
-<section id="reservar"><div class="cont">
-  <p class="ojo rv">Disponibilidad</p>
-  <h2 class="rv">Elige <em>tus fechas</em></h2>
-  <p class="intro rv">Selecciona tus días y el número de personas. El total se calcula solo y nos lo envías por WhatsApp para confirmar.</p>
-
-  <div class="admin" id="admin" hidden>
-    <h3>Modo administrador</h3>
-    <div id="infoHoja" hidden>
-      <p>Tus fechas vienen de tu hoja de Google. Para ocupar o liberar una noche, cámbiala en tu hoja.</p>
-      <p id="estadoHoja" role="status"></p>
-      <div class="acciones"><button class="btn verde" id="releer">Leer mi hoja otra vez</button><button class="btn borde" id="salirHoja">Salir</button></div>
-    </div>
-    <div id="infoManual">
-      <p>Toca una fecha para marcarla como ocupada o disponible. Se guarda al instante <b>solo en este navegador</b>.</p>
-      <p style="margin:0"><b id="pendientes" role="status"></b></p>
-      <div class="acciones">
-        <button class="btn verde" id="copiar">Copiar lista de fechas</button>
-        <button class="btn borde" id="descargar">Descargar página actualizada</button>
-        <button class="btn borde" id="deshacer">Deshacer cambios</button>
-        <button class="btn borde" id="salirAdmin">Salir</button>
-      </div>
-      <p class="nota" id="avisoAdmin" role="status"></p>
-      <textarea id="codigo" readonly hidden aria-label="Lista de fechas ocupadas para pegar en el código"></textarea>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="caja tarj rv">
-      <div class="modos" id="modos" role="group" aria-label="Tipo de reservación">
-        <button data-modo="noche" aria-pressed="true">Hospedaje</button><button data-modo="dia" aria-pressed="false">Tardeada</button>
-      </div>
-      <div class="cal-nav">
-        <button id="mesAnt" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <p class="ayuda" id="ayuda" role="status"></p>
-        <button id="mesSig" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <p class="aviso-hoja" id="avisoHoja" role="status" hidden></p>
-      <div class="meses" id="meses"></div>
-      <div class="leyenda-cal"><span><i></i>Disponible</span><span><i class="o"></i>No disponible</span><span><i class="s"></i>Tu selección</span></div>
-    </div>
-    <div class="resumen osc" id="resumen">
-      <h3>Tu reservación</h3>
-      <div class="fechas">
-        <div><small>Entrada</small><b id="vEntrada"></b><small id="hEntrada"></small></div>
-        <div><small>Salida</small><b id="vSalida"></b><small id="hSalida"></small></div>
-      </div>
-      <div class="personas"><label for="personas">Personas</label>
-        <div class="paso"><button id="menos" aria-label="Quitar una persona">−</button>
-          <input id="personas" type="number" inputmode="numeric" min="1" value="2">
-          <button id="mas" aria-label="Agregar una persona">+</button></div></div>
-      <p class="nota" id="notaPersonas"></p>
-      <div class="cuenta" id="cuenta" aria-live="polite"></div>
-      <a class="btn oro" id="reservarWa" href="#reservar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>Reservar por WhatsApp</a>
-      <p class="error" id="error" role="alert" hidden></p>
-      <button class="borrar" id="borrar" hidden>Borrar fechas</button>
-      <p class="nota">Tu fecha queda apartada cuando te confirmemos por WhatsApp y recibamos tu anticipo.</p>
-    </div>
-  </div>
-</div></section>
-
 <style>
 #resenas{background:linear-gradient(180deg,#f3e9d6,var(--arena))}
 .res-cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
@@ -814,7 +815,7 @@ dialog{border:0;color:var(--texto)}
     <p class="nota rv" style="margin-bottom:26px">El enlace de Google Maps marca el punto exacto de la casa. Si tienes dudas en el camino, escríbenos por WhatsApp.</p>
     <div class="acciones rv">
       <a class="btn verde" data-mapa target="_blank" rel="noopener" href="https://maps.app.goo.gl/uv9Z75Ftff1TAdwq8">Abrir en Google Maps</a>
-      <a class="btn borde" id="waUbicacion" target="_blank" rel="noopener" href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F">Preguntar cómo llegar</a>
+      <a data-ir-disponibilidad class="btn borde" id="waUbicacion" href="#reservar">Preguntar cómo llegar</a>
     </div>
   </div>
   <div class="mapa rv" id="cajaMapa">
@@ -825,7 +826,7 @@ dialog{border:0;color:var(--texto)}
 </main>
 
 <footer class="pie"><div class="cont">
-  <div><p class="marca">Cabaña San Isidro</p><p>WhatsApp: <a data-wa href="https://wa.me/525654327833?text=Hola%2C%20vengo%20de%20la%20p%C3%A1gina%20web%20de%20Caba%C3%B1a%20San%20Isidro.%0A%0AMe%20interesa%20reservar.%20%C2%BFMe%20dan%20m%C3%A1s%20informaci%C3%B3n%3F" target="_blank" rel="noopener">56 5432 7833</a></p></div>
+  <div><p class="marca">Cabaña San Isidro</p><p>WhatsApp: <a data-ir-disponibilidad href="#reservar">56 5432 7833</a></p></div>
   <button id="abrirAdmin">Administrar fechas</button>
 </div></footer>
 
@@ -890,10 +891,6 @@ const FOTOS_INCLUIDAS = {
   const VALORES = { ...HORARIOS, incluidas: PERSONAS_INCLUIDAS, desde: pesos(Math.min(PRECIOS.entreSemana, PRECIOS.finDeSemana)), anticipo: PORCENTAJE_ANTICIPO + "%" };
   document.querySelectorAll("[data-v]").forEach(e => e.textContent = VALORES[e.dataset.v]);
   document.querySelectorAll("[data-p]").forEach(e => e.textContent = pesos(PRECIOS[e.dataset.p]));
-  document.querySelectorAll("[data-wa]").forEach(e => e.href = enlaceWa("Hola, me interesa reservar la Cabaña San Isidro. ¿Me dan más información?"));
-  $("waUbicacion").href = enlaceWa("Hola, ¿me ayudan con indicaciones para llegar a la Cabaña San Isidro?");
-  $("waEventos").href = enlaceWa("Hola, quiero solicitar información para un evento en la Cabaña San Isidro.\n\nTipo de evento: \nFecha: \nNúmero de personas: \nHorario: ");
-  $("waVisita").href = enlaceWa("Hola, me gustaría conocer la Cabaña San Isidro antes de reservar. ¿Podemos agendar una visita o una videollamada?");
   REGLAS.filter(x => x && x.mostrar).forEach(x => $("reglas").append(el("li", "", x.texto)));
   RECAMARAS.filter(Boolean).forEach(x => { const d = el("div"); d.append(el("dt", "", x.nombre), el("dd", "", x.camas)); $("recamaras").append(d); });
   const visibles = AMENIDADES.filter(x => x && x.mostrar);
@@ -1172,17 +1169,10 @@ const FOTOS_INCLUIDAS = {
       ren("Anticipo para apartar (" + PORCENTAJE_ANTICIPO + "%)", c.anticipo, "sub"); ren("Resto al llegar", c.resto, "sub");
       if (c.deposito) ren("Depósito al llegar, se devuelve", c.deposito, "sub");
     } else caja.append(el("p", "", faltanNoches() ? AVISO_AN : "Elige tus fechas en el calendario para ver el total."));
-    $("reservarWa").href = c ? enlaceWa(textoReserva(c)) : "#reservar";
+    $("reservarWa").href = c ? enlaceWa(textoReserva(c)) : enlaceWa("Hola, me interesa reservar la Cabaña San Isidro. ¿Me dan más información?");
     if (c) $("error").hidden = true;
     $("borrar").hidden = !ini;
   }
-  $("reservarWa").onclick = e => {
-    if (calcular()) return;
-    e.preventDefault();
-    $("error").textContent = faltanNoches() ? AVISO_AN : modo === "dia" ? "Primero elige el día de tu tardeada en el calendario."
-      : ini ? "Falta elegir tu fecha de salida en el calendario." : "Primero elige tu entrada y tu salida en el calendario.";
-    $("error").hidden = false;
-  };
   $("borrar").onclick = () => { ini = fin = null; mensaje = ""; pintar(); };
   document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => {
     if (modo === b.dataset.modo) return;
@@ -1376,7 +1366,7 @@ const FOTOS_INCLUIDAS = {
   function error(id, texto, campo) { $(id).textContent = texto; $(id).hidden = !texto; if (campo) texto ? campo.setAttribute("aria-invalid", "true") : campo.removeAttribute("aria-invalid"); }
   function avisar(texto, mal, resena) {
     const d = $("estadoResena"); d.hidden = !texto; d.className = "estado" + (mal ? " mal" : ""); d.replaceChildren(texto);
-    if (resena) { const a = el("a", "btn verde", "Enviar mi reseña por WhatsApp"); a.target = "_blank"; a.rel = "noopener"; a.href = enlaceWa(textoResena(resena)); d.append(a); }
+    if (resena) { const a = el("a", "btn verde", "Ir a disponibilidad"); a.href = "#reservar"; d.append(a); }
   }
   const textoResena = r => "Hola, quiero compartir mi reseña de la Cabaña San Isidro:\n\nNombre: " + r.nombre + "\nCalificación: " + r.estrellas + " de 5\nFecha de hospedaje: " + r.fecha + (r.perfil ? "\nPerfil de Google: " + r.perfil : "") + "\nReseña: " + r.texto + "\n\nAutorizo que se publiquen mi nombre, mi foto y mi reseña en su página.";
 
