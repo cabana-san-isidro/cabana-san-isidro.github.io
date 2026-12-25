@@ -151,7 +151,7 @@ const PRECIOS = {
   extraFinDeSemana:    250,   // por cada persona extra, por noche
   entreSemana:        2450,   // por noche, hasta 10 personas
   extraEntreSemana:    180,   // por cada persona extra, por noche
-  paqueteFinDeSemana: 5950,   // viernes y sábado juntos: las 2 noches, hasta 10 personas
+  paqueteFinDeSemana: 6450,   // 2 noches continuas de fin de semana (vie+sáb o sáb+dom), hasta 10 personas
   extraPaquete:        370,   // por cada persona extra, por las 2 noches del paquete
   semanaSantaFuerte:  4800,   // por noche 25-28 mar 2027, hasta 10 personas
   extraSemanaSantaFuerte: 300, // persona extra por noche en noches fuertes de Semana Santa
@@ -623,7 +623,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
     <article class="tarifa tarj rv" style="--i:1"><h3>Fin de semana</h3><p class="cuando">Noches de viernes a domingo</p>
       <p class="monto" data-p="finDeSemana"></p><p>por noche, hasta <span data-v="incluidas"></span> personas</p>
       <p class="extra">Persona extra: <b><span data-p="extraFinDeSemana"></span> por noche</b></p></article>
-    <article class="tarifa tarj dest rv" style="--i:2"><h3>Fin de semana completo</h3><p class="cuando">De viernes a domingo, 2 noches</p>
+    <article class="tarifa tarj dest rv" style="--i:2"><h3>Fin de semana completo</h3><p class="cuando">2 noches continuas de fin de semana (viernes+sábado o sábado+domingo)</p>
       <p class="monto" data-p="paqueteFinDeSemana"></p><p>por las 2 noches, hasta <span data-v="incluidas"></span> personas</p>
       <p class="extra">Persona extra: <b><span data-p="extraPaquete"></span> por las 2 noches</b></p></article>
     <article class="tarifa tarj rv"><span class="pill">Mínimo 2 noches</span><h3>Año Nuevo</h3><p class="cuando">Noches del 31 de diciembre y 1 de enero</p>
@@ -1145,8 +1145,9 @@ function avisoMinimo() {
         const otra = mover(s, 1);
         if (esSemanaSanta(s)) { baseSS += precioSemanaSanta(s); if (esSSFuerte(s)) ssF++; else if (esSSFin(s)) ssFin++; else ssR++; }
         else if (esAnoNuevo(s)) an++;
-        // Viernes y sábado seguidos se cobran como paquete de fin de semana completo
-        else if (aFecha(s).getDay() === 5 && otra < fin && !esAnoNuevo(otra) && !esSemanaSanta(otra)) { pq++; s = otra; }
+        // 2 noches continuas de fin de semana (vie+sáb o sáb+dom) se cobran como paquete,
+        // salvo que alguna sea de Año Nuevo o Semana Santa (tarifa especial).
+        else if (esFinde(s) && otra < fin && esFinde(otra) && !esAnoNuevo(otra) && !esSemanaSanta(otra)) { pq++; s = otra; }
         else if (esFinde(s)) fs++; else es++;
       }
       const agregar = (n, uno, varios, p, pe) => {
@@ -1159,7 +1160,7 @@ function avisoMinimo() {
       agregar(ssFin, "noche de Semana Santa (fin de semana)", "noches de Semana Santa (fin de semana)", PRECIOS.semanaSantaFin, PRECIOS.extraSemanaSanta);
       if (baseSS && HOY < PROMO_SS_HASTA) r.push(["Promoción Semana Santa: " + PROMO_SS_DESCUENTO + "% de descuento sobre el costo de la noche (reserva antes del 15 de enero)", -Math.round(baseSS * PROMO_SS_DESCUENTO / 100)]);
       agregar(es, "noche entre semana", "noches entre semana", PRECIOS.entreSemana, PRECIOS.extraEntreSemana);
-      agregar(pq, "fin de semana completo", "fines de semana completos", PRECIOS.paqueteFinDeSemana, PRECIOS.extraPaquete);
+      agregar(pq, "paquete de 2 noches continuas de fin de semana", "paquetes de 2 noches continuas de fin de semana", PRECIOS.paqueteFinDeSemana, PRECIOS.extraPaquete);
       agregar(fs, "noche de fin de semana", "noches de fin de semana", PRECIOS.finDeSemana, PRECIOS.extraFinDeSemana);
       if (an) {
         r.push([plural(an, "noche", "noches") + " de Año Nuevo × " + pesos(PRECIOS.anoNuevo), an * PRECIOS.anoNuevo]);
