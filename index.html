@@ -153,6 +153,11 @@ const PRECIOS = {
   extraEntreSemana:    180,   // por cada persona extra, por noche
   paqueteFinDeSemana: 5950,   // viernes y sábado juntos: las 2 noches, hasta 10 personas
   extraPaquete:        370,   // por cada persona extra, por las 2 noches del paquete
+  semanaSantaFuerte:  4800,   // por noche 25-28 mar 2027, hasta 10 personas
+  extraSemanaSantaFuerte: 300, // persona extra por noche en noches fuertes de Semana Santa
+  semanaSanta:        3450,   // por noche 22-24 mar y 29 mar-1 abr 2027, hasta 10 personas
+  semanaSantaFin:     3950,   // por noche 2-4 abr 2027, hasta 10 personas
+  extraSemanaSanta:    250,   // persona extra por noche en el resto de Semana Santa
   anoNuevo:           4500,   // por noche, hasta 10 personas
   extraAnoNuevo:       380,   // por cada persona extra, por las 2 noches de Año Nuevo
   tardeada:            220,   // por persona, uso de día
@@ -174,6 +179,14 @@ const NOCHES_FIN_DE_SEMANA = [5, 6, 0];
 /* Noches con precio de AÑO NUEVO (mes-día) y estancia mínima. */
 const NOCHES_ANO_NUEVO = ["12-31", "01-01"];
 const MINIMO_NOCHES_ANO_NUEVO = 2;
+
+/* Semana Santa 2027: periodo vacacional 22 mar-4 abr (noches).
+   Fuertes 25-28 mar $4,800; resto $3,450; fin 2-4 abr $3,950; sin minimo de noches (Axel 2026-12-25).
+   Promo: reservando antes del 15 ene 2027, 20% sobre el costo de las noches SS. */
+const SS_INICIO = "2027-03-22", SS_FIN = "2027-04-04";
+const SS_FUERTES = ["2027-03-25", "2027-03-26", "2027-03-27", "2027-03-28"];
+const SS_FIN_SEMANA = ["2027-04-02", "2027-04-03", "2027-04-04"];
+const PROMO_SS_DESCUENTO = 20, PROMO_SS_HASTA = "2027-01-15"; // exclusiva: hasta el 14 ene inclusive
 
 /* Días en que se ofrece TARDEADA: 1=lunes 2=martes 3=miércoles 4=jueves */
 const DIAS_TARDEADA = [1, 2, 3, 4];
@@ -261,7 +274,7 @@ const AMENIDADES = [
    Funciona igual: true se muestra, false no se muestra.             */
 const REGLAS = [
   { texto: "Las reservaciones son de tipo familiar.",                                                 mostrar: true },
-  { texto: "La entrada es a partir de las 2:00 pm y la salida a más tardar a las 11:30 am. En tardeada, solo de lunes a jueves, de 8:00 am a 7:00 pm, mínimo 5 personas y solo en días completamente disponibles (sin salida de huéspedes ese día) y no aplica en Año Nuevo. De viernes a domingo solo se renta por noche.", mostrar: true },
+  { texto: "La entrada es a partir de las 2:00 pm y la salida a más tardar a las 11:30 am. En tardeada, solo de lunes a jueves, de 8:00 am a 7:00 pm, mínimo 5 personas y solo en días completamente disponibles (sin salida de huéspedes ese día) y no aplica en Año Nuevo ni en las noches fuertes de Semana Santa (25–28 de marzo). De viernes a domingo solo se renta por noche.", mostrar: true },
   { texto: "La capacidad máxima durante la estancia es de 25 personas.",                              mostrar: true },
   { texto: "Registra a todas las personas al reservar. A partir de la persona 11 se cobra persona extra.", mostrar: true },
   { texto: "Desde las 11:00 pm la música se mantiene a un volumen mínimo.",                           mostrar: true },
@@ -455,6 +468,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
   <p class="ojo rv">Disponibilidad</p>
   <h2 class="rv">Elige <em>tus fechas</em></h2>
   <p class="intro rv">Selecciona tus días y el número de personas. El total se calcula solo y nos lo envías por WhatsApp para confirmar.</p>
+    <div class="promo-ss rv" role="note"><p>🌴 <b>Semana Santa 2027:</b> Reserva antes del 15 de enero para Semana Santa y obtén un <b>20% de descuento</b> sobre el costo de la noche. Noches fuertes 25–28 de marzo <b>$4,800</b>; resto de vacaciones desde <b>$3,450</b>.</p></div>
 
   <div class="admin" id="admin" hidden>
     <h3>Modo administrador</h3>
@@ -551,7 +565,7 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
       <p class="rv">El agua de la alberca se mantiene entre 30 y 35 grados. A un lado tienen asador, una carpa con sala y mesas para comer al aire libre. Adentro hay muros de ladrillo, sala con chimenea, comedor y cocina equipada.</p>
       <p class="rv">Al frente, el patio es tan amplio que caben hasta 10 autos o se arma un partido de futbol.</p>
       <p class="rv">El precio incluye hasta <span data-v="incluidas"></span> personas, ideal para una reunión familiar. Si son más, pueden agregar personas extra hasta llegar a 25.</p>
-      <p class="rv">¿Solo quieren pasar el día? Con la tardeada disfrutan de <span data-v="entradaTardeada"></span> a <span data-v="salidaTardeada"></span>, sin hospedarse. Solo de lunes a jueves, mínimo 5 personas, solo en días completamente disponibles y no aplica en Año Nuevo. De viernes a domingo solo se renta por noche.</p>
+      <p class="rv">¿Solo quieren pasar el día? Con la tardeada disfrutan de <span data-v="entradaTardeada"></span> a <span data-v="salidaTardeada"></span>, sin hospedarse. Solo de lunes a jueves, mínimo 5 personas, solo en días completamente disponibles y no aplica en Año Nuevo ni en las noches fuertes de Semana Santa (25–28 de marzo). De viernes a domingo solo se renta por noche.</p>
     </div>
     <div class="collage rv">
       <div class="sello">30 a 35 grados<small>alberca climatizada</small></div>
@@ -580,6 +594,9 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
 .tarifa.dest{background:radial-gradient(130% 120% at 100% 0,#1f5c49,var(--botella) 50%,var(--noche));color:#dfe6dc;border-color:rgba(255,255,255,.14);box-shadow:var(--s2)}
 .dest h3,.dest b{color:#fffaf0}.dest .monto{color:var(--oro2)}.tarifa.dest .cuando{color:#c5d1c7}
 .dest .pill{background:linear-gradient(135deg,#ecd3a0,#c99f57);color:var(--noche)}
+.promo-ss{margin:22px 0 4px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,#1d5745,#0f3128);color:#fffaf0;box-shadow:0 14px 30px -12px rgba(8,29,23,.55)}
+.promo-ss b{color:#e9cf9a}.promo-ss p{margin:0;line-height:1.5}
+.cuenta .ren.desc,.ren.desc{color:#1f7348;font-weight:700}
 .condiciones{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:20px;padding:clamp(28px,5vw,56px)}
 .condiciones h3{font-size:2.200rem;margin-bottom:16px}
 .condiciones dl{margin:0}
@@ -612,6 +629,9 @@ section{padding:clamp(72px,11vw,136px) 0;position:relative}
     <article class="tarifa tarj rv"><span class="pill">Mínimo 2 noches</span><h3>Año Nuevo</h3><p class="cuando">Noches del 31 de diciembre y 1 de enero</p>
       <p class="monto" data-p="anoNuevo"></p><p>por noche, hasta <span data-v="incluidas"></span> personas</p>
       <p class="extra">Persona extra: <b><span data-p="extraAnoNuevo"></span> por las 2 noches</b></p></article>
+    <article class="tarifa tarj dest rv"><span class="pill">Promo: 20% reservando antes del 15 de enero</span><h3>Semana Santa 2027</h3><p class="cuando">22 de marzo al 4 de abril · noches fuertes 25–28 de marzo · sin mínimo de noches</p>
+      <p class="monto" data-p="semanaSantaFuerte"></p><p>por noche fuerte, hasta <span data-v="incluidas"></span> personas</p>
+      <p class="extra">Resto de vacaciones: <b><span data-p="semanaSanta"></span> por noche</b> · fin 2–4 abr <b><span data-p="semanaSantaFin"></span></b><br>Persona extra: <b><span data-p="extraSemanaSantaFuerte"></span> noches fuertes / <span data-p="extraSemanaSanta"></span> resto, por noche</b><br><b>Reserva antes del 15 de enero para Semana Santa y obtén un 20% de descuento sobre el costo de la noche.</b></p></article>
     <article class="tarifa tarj rv" style="--i:1"><span class="pill">Lunes a jueves, mínimo 5 personas</span><h3>Tardeada</h3><p class="cuando">Uso de día, sin hospedaje, de <span data-v="entradaTardeada"></span> a <span data-v="salidaTardeada"></span></p>
       <p class="monto" data-p="tardeada"></p><p>por persona</p>
       <p class="extra">Solo en días completamente disponibles y sin salida de huéspedes ese día. De viernes a domingo solo se renta por noche.</p></article>
@@ -880,7 +900,7 @@ const FOTOS_INCLUIDAS = {
     return;
   }
 
-  const pesos = n => "$" + Number(n).toLocaleString("es-MX");
+  const pesos = n => (n < 0 ? "-$" : "$") + Math.abs(Number(n)).toLocaleString("es-MX");
   const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
   const plural = (n, uno, varios) => n + " " + (n === 1 ? uno : varios);
   const enlaceWa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, vengo de la página web de Cabaña San Isidro.\n\n" + t.replace(/^Hola,\s*/i, ""));
@@ -993,7 +1013,11 @@ const FOTOS_INCLUIDAS = {
   const corta = s => aFecha(s).toLocaleDateString("es-MX", { weekday: "short", day: "numeric", month: "short" });
   const esFinde = s => NOCHES_FIN_DE_SEMANA.includes(aFecha(s).getDay());
   const esAnoNuevo = s => NOCHES_ANO_NUEVO.includes(s.slice(5));
-  const precioNoche = s => esAnoNuevo(s) ? PRECIOS.anoNuevo : esFinde(s) ? PRECIOS.finDeSemana : PRECIOS.entreSemana;
+  const esSemanaSanta = s => s >= SS_INICIO && s <= SS_FIN;
+  const esSSFuerte = s => SS_FUERTES.includes(s);
+  const esSSFin = s => SS_FIN_SEMANA.includes(s);
+  const precioSemanaSanta = s => esSSFuerte(s) ? PRECIOS.semanaSantaFuerte : esSSFin(s) ? PRECIOS.semanaSantaFin : PRECIOS.semanaSanta;
+  const precioNoche = s => esSemanaSanta(s) ? precioSemanaSanta(s) : esAnoNuevo(s) ? PRECIOS.anoNuevo : esFinde(s) ? PRECIOS.finDeSemana : PRECIOS.entreSemana;
   const valida = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s) && aTexto(aFecha(s)) === s;
   const HOY = aTexto(new Date());
   const enLista = new Set(FECHAS_OCUPADAS.filter(valida));
@@ -1033,7 +1057,7 @@ const FOTOS_INCLUIDAS = {
     pintar();
   }
   const diaTardeada = s => DIAS_TARDEADA.includes(aFecha(s).getDay());
-  const tardeadaLibre = s => diaTardeada(s) && !esAnoNuevo(s) && !ocupada(s) && !(TARDEADA_NECESITA_NOCHE_ANTERIOR_LIBRE && ocupada(mover(s, -1)));
+  const tardeadaLibre = s => diaTardeada(s) && !esAnoNuevo(s) && !esSSFuerte(s) && !ocupada(s) && !(TARDEADA_NECESITA_NOCHE_ANTERIOR_LIBRE && ocupada(mover(s, -1)));
   function rangoLibre(a, b) { for (let s = a; s < b; s = mover(s, 1)) if (ocupada(s)) return false; return true; }
 
   /* ----- Calendario ----- */
@@ -1047,14 +1071,14 @@ const FOTOS_INCLUIDAS = {
     if (admin && CON_HOJA) { puede = false; nota = oc ? "ocupada" : "disponible"; if (!pasada) b.classList.add(oc ? "ocup" : "ver"); }
     else if (admin) { puede = !pasada; b.setAttribute("aria-pressed", oc); nota = oc ? "ocupada" : "disponible"; if (oc && !pasada) b.classList.add("ocup"); }
     else if (modo === "dia") {
-      const libre = tardeadaLibre(s); puede = !pasada && libre; nota = libre ? "disponible" : esAnoNuevo(s) ? "Año Nuevo: solo renta por noche, mínimo 2 noches" : !diaTardeada(s) ? "tardeada solo de lunes a jueves" : "ocupada";
+      const libre = tardeadaLibre(s); puede = !pasada && libre; nota = libre ? "disponible" : esAnoNuevo(s) ? "Año Nuevo: solo renta por noche, mínimo 2 noches" : esSSFuerte(s) ? "Semana Santa: solo renta por noche" : !diaTardeada(s) ? "tardeada solo de lunes a jueves" : "ocupada";
       if (!libre && !pasada) b.classList.add("ocup");
     } else {
       const soloSalida = oc && ini && !fin && s > ini && rangoLibre(ini, s);
       puede = !pasada && (!oc || soloSalida);
       nota = soloSalida ? "disponible solo como salida" : oc ? "ocupada" : "disponible";
       if (oc && !pasada && fin !== s) b.classList.add("ocup");
-      if (!oc && !pasada) { const p = precioNoche(s); b.append(el("small", "", Number(p).toLocaleString("es-MX"))); nota += ", " + pesos(p) + " por noche"; }
+      if (!oc && !pasada) { const p = precioNoche(s); b.append(el("small", "", Number(p).toLocaleString("es-MX"))); nota += ", " + pesos(p) + " por noche" + (esSemanaSanta(s) ? ", Semana Santa" : ""); }
     }
     if (pasada) nota = "fecha pasada";
     if (s === HOY) b.classList.add("hoy");
@@ -1102,23 +1126,27 @@ const FOTOS_INCLUIDAS = {
   $("mas").onclick = () => ponerPersonas(personas + 1);
   $("personas").onchange = e => ponerPersonas(Number(e.target.value));
 
-  function faltanNoches() {
-    if (modo === "dia" || !ini || !fin) return false;
-    let n = 0, an = false; for (let s = ini; s < fin; s = mover(s, 1)) { n++; if (esAnoNuevo(s)) an = true; }
-    return an && n < MINIMO_NOCHES_ANO_NUEVO;
+function avisoMinimo() {
+    if (modo === "dia" || !ini || !fin) return "";
+    let n = 0, an = false;
+    for (let s = ini; s < fin; s = mover(s, 1)) { n++; if (esAnoNuevo(s)) an = true; }
+    if (an && n < MINIMO_NOCHES_ANO_NUEVO) return "En Año Nuevo la estancia mínima es de " + MINIMO_NOCHES_ANO_NUEVO + " noches. Elige una salida más adelante para ver el total.";
+    return "";
   }
+  const faltanNoches = () => !!avisoMinimo();
   function calcular() {
     const dia = modo === "dia", r = [];
     if (!ini || (!dia && !fin) || faltanNoches()) return null;
-    let es = 0, fs = 0, pq = 0, an = 0;
+    let es = 0, fs = 0, pq = 0, an = 0, ssF = 0, ssR = 0, ssFin = 0, baseSS = 0;
     const ex = dia ? 0 : Math.max(0, personas - PERSONAS_INCLUIDAS);
     if (dia) r.push([plural(personas, "persona", "personas") + " × " + pesos(PRECIOS.tardeada), personas * PRECIOS.tardeada]);
     else {
       for (let s = ini; s < fin; s = mover(s, 1)) {
         const otra = mover(s, 1);
-        if (esAnoNuevo(s)) an++;
+        if (esSemanaSanta(s)) { baseSS += precioSemanaSanta(s); if (esSSFuerte(s)) ssF++; else if (esSSFin(s)) ssFin++; else ssR++; }
+        else if (esAnoNuevo(s)) an++;
         // Viernes y sábado seguidos se cobran como paquete de fin de semana completo
-        else if (aFecha(s).getDay() === 5 && otra < fin && !esAnoNuevo(otra)) { pq++; s = otra; }
+        else if (aFecha(s).getDay() === 5 && otra < fin && !esAnoNuevo(otra) && !esSemanaSanta(otra)) { pq++; s = otra; }
         else if (esFinde(s)) fs++; else es++;
       }
       const agregar = (n, uno, varios, p, pe) => {
@@ -1126,6 +1154,10 @@ const FOTOS_INCLUIDAS = {
         r.push([plural(n, uno, varios) + " × " + pesos(p), n * p]);
         if (ex) r.push([plural(ex, "persona extra", "personas extra") + " × " + plural(n, uno, varios) + " × " + pesos(pe), ex * n * pe]);
       };
+      agregar(ssF, "noche fuerte de Semana Santa", "noches fuertes de Semana Santa", PRECIOS.semanaSantaFuerte, PRECIOS.extraSemanaSantaFuerte);
+      agregar(ssR, "noche de Semana Santa", "noches de Semana Santa", PRECIOS.semanaSanta, PRECIOS.extraSemanaSanta);
+      agregar(ssFin, "noche de Semana Santa (fin de semana)", "noches de Semana Santa (fin de semana)", PRECIOS.semanaSantaFin, PRECIOS.extraSemanaSanta);
+      if (baseSS && HOY < PROMO_SS_HASTA) r.push(["Promoción Semana Santa: " + PROMO_SS_DESCUENTO + "% de descuento sobre el costo de la noche (reserva antes del 15 de enero)", -Math.round(baseSS * PROMO_SS_DESCUENTO / 100)]);
       agregar(es, "noche entre semana", "noches entre semana", PRECIOS.entreSemana, PRECIOS.extraEntreSemana);
       agregar(pq, "fin de semana completo", "fines de semana completos", PRECIOS.paqueteFinDeSemana, PRECIOS.extraPaquete);
       agregar(fs, "noche de fin de semana", "noches de fin de semana", PRECIOS.finDeSemana, PRECIOS.extraFinDeSemana);
@@ -1136,7 +1168,7 @@ const FOTOS_INCLUIDAS = {
     }
     if ((!dia || LIMPIEZA_EN_TARDEADA) && PRECIOS.limpieza) r.push(["Limpieza", PRECIOS.limpieza]);
     const total = r.reduce((t, x) => t + x[1], 0), anticipo = Math.round(total * PORCENTAJE_ANTICIPO / 100);
-    return { renglones: r, total, anticipo, resto: total - anticipo, deposito: !dia || DEPOSITO_EN_TARDEADA ? PRECIOS.deposito : 0, noches: es + fs + pq * 2 + an, extra: ex };
+    return { renglones: r, total, anticipo, resto: total - anticipo, deposito: !dia || DEPOSITO_EN_TARDEADA ? PRECIOS.deposito : 0, noches: es + fs + pq * 2 + an + ssF + ssR + ssFin, extra: ex };
   }
   function textoReserva(c) {
     const l = modo === "dia"
@@ -1148,7 +1180,7 @@ const FOTOS_INCLUIDAS = {
     l.push("", "¿Me confirman si está disponible?");
     return l.join("\n");
   }
-  const AVISO_AN = "En Año Nuevo la estancia mínima es de " + MINIMO_NOCHES_ANO_NUEVO + " noches. Elige una salida más adelante para ver el total.";
+  const AVISO_AN = ""; // el aviso vigente lo da avisoMinimo()
   function pintarResumen() {
     const dia = modo === "dia", c = calcular(), limite = personas >= tope(), ex = personas - PERSONAS_INCLUIDAS;
     $("vEntrada").textContent = ini ? corta(ini) : "Elige fecha";
@@ -1159,16 +1191,16 @@ const FOTOS_INCLUIDAS = {
     $("menos").disabled = personas <= minimo(); $("mas").disabled = limite;
     const colch = " Pueden traer colchonetas extra para acomodarse.";
     $("notaPersonas").textContent = limite ? "La capacidad máxima es de " + tope() + " personas." + (!dia && ex > 0 ? colch : "")
-      : dia ? pesos(PRECIOS.tardeada) + " por persona, solo de lunes a jueves, mínimo " + MINIMO_TARDEADA + " personas, solo en días completamente disponibles, no aplica en Año Nuevo. Depósito de garantía $500 (se devuelve)."
+      : dia ? pesos(PRECIOS.tardeada) + " por persona, solo de lunes a jueves, mínimo " + MINIMO_TARDEADA + " personas, solo en días completamente disponibles, no aplica en Año Nuevo ni en las noches fuertes de Semana Santa (25–28 de marzo). Depósito de garantía $500 (se devuelve)."
       : ex > 0 ? "Incluye " + plural(ex, "persona extra", "personas extra") + "." + colch
       : "Hasta " + PERSONAS_INCLUIDAS + " personas incluidas en el precio.";
     const caja = $("cuenta"); caja.replaceChildren();
     const ren = (a, b, cl) => { const d = el("div", "ren " + (cl || "")); d.append(el("span", "", a), el("span", "", pesos(b))); caja.append(d); };
     if (c) {
-      c.renglones.forEach(r => ren(r[0], r[1])); ren("Total", c.total, "total");
+      c.renglones.forEach(r => ren(r[0], r[1], r[1] < 0 ? "desc" : "")); ren("Total", c.total, "total");
       ren("Anticipo para apartar (" + PORCENTAJE_ANTICIPO + "%)", c.anticipo, "sub"); ren("Resto al llegar", c.resto, "sub");
       if (c.deposito) ren("Depósito al llegar, se devuelve", c.deposito, "sub");
-    } else caja.append(el("p", "", faltanNoches() ? AVISO_AN : "Elige tus fechas en el calendario para ver el total."));
+    } else caja.append(el("p", "", faltanNoches() ? avisoMinimo() : "Elige tus fechas en el calendario para ver el total."));
     $("reservarWa").href = c ? enlaceWa(textoReserva(c)) : enlaceWa("Hola, me interesa reservar la Cabaña San Isidro. ¿Me dan más información?");
     if (c) $("error").hidden = true;
     $("borrar").hidden = !ini;
@@ -1183,7 +1215,7 @@ const FOTOS_INCLUIDAS = {
     document.querySelectorAll("[data-modo]").forEach(b => b.setAttribute("aria-pressed", b.dataset.modo === modo));
     const c = calcular();
     $("ayuda").textContent = mensaje || (admin ? (CON_HOJA ? "Fechas de tu hoja" : "Toca para ocupar o liberar") : modo === "dia" ? (ini ? "Día seleccionado" : "Elige el día (lunes a jueves)")
-      : !ini ? "Elige tu entrada" : !fin ? "Ahora elige tu salida" : faltanNoches() ? "Año Nuevo: mínimo " + MINIMO_NOCHES_ANO_NUEVO + " noches" : plural(c.noches, "noche", "noches"));
+      : !ini ? "Elige tu entrada" : !fin ? "Ahora elige tu salida" : faltanNoches() ? avisoMinimo().replace("Elige una salida más adelante para ver el total.", "").trim() : plural(c.noches, "noche", "noches"));
     $("meses").classList.toggle("cargando", estado === "cargando");
     $("avisoHoja").hidden = estado !== "cargando" && estado !== "falla";
     $("avisoHoja").textContent = estado === "cargando" ? "Consultando fechas disponibles…" : "No pudimos consultar las fechas más recientes. Confirma tu fecha con nosotros por WhatsApp.";
