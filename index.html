@@ -2,7 +2,7 @@
 <html lang="es-MX">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cabaña San Isidro</title>
 <meta name="claude:search" content="Página de renta vacacional de la Cabaña San Isidro, casa con alberca climatizada en Xochimilco, Ciudad de México. Muestra galería de fotos, recámaras, reglas, precios, calendario con cálculo del total, envío de la reservación por WhatsApp, reseñas de huéspedes y ubicación. Diseño de hotel boutique en verde botella, crema y dorado.">
 <meta name="description" content="Renta la Cabaña San Isidro: 4 recámaras, 10 personas incluidas, alberca climatizada entre 30 y 35 grados, asador y chimenea. Consulta fechas y reserva por WhatsApp.">
@@ -1459,5 +1459,155 @@ function avisoMinimo() {
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<style id="ajustes-movil">
+/* Ajustes móvil (Axel, 2026-12-25): la mayoría visita desde el celular.
+   Solo presentación en pantallas chicas; no cambia precios ni lógica. */
+@media (max-width:760px){
+  html{scroll-padding-top:72px}
+  html,body{overflow-x:clip;max-width:100%}
+  body{font-size:16.5px}
+  img,svg,iframe,video{max-width:100%}
+  a,button,input,textarea,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  input,textarea,select{font-size:16px!important}
+  .cont{width:calc(100% - 32px)}
+  section{padding:56px 0}
+  h2{font-size:clamp(2rem,9.5vw,2.6rem)}
+  h3{font-size:1.45rem}
+  .ojo{letter-spacing:.16em;font-size:.74rem;gap:10px}
+  .ojo::before{width:26px}
+  .intro{font-size:1rem}
+  .btn{min-height:56px;padding:13px 22px;font-size:1rem}
+  .acciones{gap:10px}
+  .acciones .btn{flex:1 1 100%;width:100%}
+
+  /* Barra superior compacta */
+  .nav .cont,.nav.solida .cont{min-height:64px;gap:10px}
+  .marca{font-size:1.3rem;gap:9px;min-width:0}
+  .marca svg{width:34px;height:34px}
+  #menu{width:52px;height:52px;flex:none;margin-right:-8px}
+  .enlaces{inset:100% 8px auto;padding:10px 18px 18px;border-radius:22px;max-height:calc(100dvh - 80px)}
+  .enlaces a:not(.btn){padding:14px 2px}
+  .barra .cont{min-height:58px;gap:12px}
+  .barra .marca{font-size:1.05rem}
+  .barra .btn{min-height:48px;padding:8px 16px;flex:none}
+
+  /* Hero y datos */
+  .hero{min-height:92svh}
+  .hero .cont{padding:104px 0 104px}
+  .hero h1{font-size:clamp(2.9rem,14.5vw,4.2rem)}
+  .hero .sub{font-size:1.05rem;margin:18px 0 22px}
+  .datos{margin-top:24px;border-radius:22px}
+  .datos div{padding:13px 15px}
+  .datos dd{font-size:1.22rem;overflow-wrap:break-word}
+  .datos dt{font-size:.82rem}
+  .datos dl{gap:14px 16px;padding:20px 0}
+
+  /* Fotos */
+  .mosaico{gap:8px;grid-auto-rows:38vw;margin-inline:0;margin-top:34px}
+  .pieza{border-radius:18px}
+  .pieza b{font-size:.95rem;left:11px;right:9px;bottom:9px}
+  .pieza.grande b{font-size:1.35rem;left:15px;bottom:13px}
+  .flecha{width:48px;height:48px}
+  .mini{flex-basis:78px;height:59px}
+  .collage{padding:0 0 18% 8%}
+  .sello{right:0;top:14px;padding:11px 15px;font-size:1.12rem;border-radius:18px}
+
+  /* Disponibilidad y calendario tocable */
+  .promo-ss{padding:16px 17px;border-radius:16px}
+  .promo-ss p{font-size:.99rem;line-height:1.55}
+  .panel{gap:16px;margin-top:30px}
+  .cont:has(>.panel){width:calc(100% - 20px)}
+  .caja{padding:16px 8px;border-radius:22px}
+  .modos{max-width:none;margin-bottom:16px}
+  .modos button{min-height:52px;font-size:1rem;padding:6px 4px}
+  .cal-nav button{width:52px;height:52px;flex:none}
+  .ayuda{font-size:.98rem;padding:0 6px}
+  .mes h3{font-size:1.45rem;margin-bottom:8px}
+  .rej{row-gap:2px}
+  .rej>span{font-size:.8rem}
+  .dia-c{height:56px;border-radius:12px;font-size:1rem}
+  .dia-c small{font-size:10.5px}
+  .leyenda-cal{font-size:.88rem;gap:7px 16px;margin-top:16px}
+
+  /* Resumen / calculadora */
+  .resumen{padding:24px 18px;border-radius:24px}
+  .resumen h3{font-size:1.7rem}
+  .fechas div{padding:12px 13px}
+  .fechas b{overflow-wrap:break-word}
+  .personas{gap:8px}
+  .paso button{width:50px;height:50px}
+  .paso input{width:58px;height:50px;font-size:18px!important}
+  .cuenta .ren,.ren{font-size:.98rem;gap:10px}
+  .ren span:first-child{min-width:0;overflow-wrap:break-word}
+  .ren.total{font-size:1.8rem}
+  .resumen .btn{min-height:58px;font-size:1.05rem}
+  .borrar{min-height:48px;padding:8px 14px}
+
+  /* Casa, precios y tarjetas en una columna */
+  .dormir{padding:26px 20px;border-radius:28px}
+  .camas{gap:10px}
+  .camas div{padding:17px 18px}
+  .grupos{gap:14px}
+  .grupos>div{padding:26px 22px}
+  .reglas{padding:26px 22px}
+  .tarifas{gap:14px;margin-top:34px}
+  .tarifa{padding:26px 22px;border-radius:24px}
+  .tarifa .pill{white-space:normal;line-height:1.45}
+  .monto{font-size:2.7rem}
+  .condiciones{padding:26px 22px;gap:24px}
+  .condiciones dl div{gap:14px;padding:16px 0}
+  .condiciones dt{min-width:0;overflow-wrap:break-word}
+  .condiciones dd{font-size:1.55rem}
+  .camas dd{overflow-wrap:break-word}
+  .vidrio{padding:28px 22px;border-radius:28px}
+  .vidrio .btn,.condiciones .btn,.vacio .btn,#resMas{width:100%}
+
+  /* Reseñas y formulario */
+  .prom{padding:16px 20px;width:100%}
+  .prom b{font-size:3rem}
+  .resena{padding:22px 20px}
+  .formu{padding:24px 20px}
+  .campo input:not([type=radio]):not([type=checkbox]):not([type=file]),.campo textarea{min-height:54px}
+  .estrellas label{width:52px;height:52px}
+  .subir .btn{width:100%}
+
+  /* Ubicación, pie y barra fija */
+  .mapa{min-height:340px;height:340px;border-width:4px;border-radius:26px}
+  .mapa a{max-width:calc(100% - 24px);white-space:normal;text-align:center;bottom:16px}
+  address{font-size:1.3rem}
+  footer.pie{padding:48px 0 124px}
+  footer{padding-bottom:124px}
+  .fija{inset:auto 8px calc(8px + env(safe-area-inset-bottom));padding:9px 9px 9px 16px;border-radius:20px}
+  .fija .btn{min-height:52px;padding:10px 18px;flex:none}
+  .fija b{font-size:1.3rem}
+
+  /* Admin, clave y visor */
+  .admin{padding:20px 16px;border-radius:22px}
+  .admin textarea{font-size:16px!important}
+  .clave{padding:24px 20px;border-radius:24px}
+  .clave input{min-height:56px}
+  .clave .acciones .btn{flex:1 1 100%}
+  .visor .marco{inset:58px 0 86px}
+  .visor .leyenda{padding:0 74px}
+  .visor .cerrar{min-height:48px}
+}
+@media (max-width:400px){
+  .cont{width:calc(100% - 28px)}
+  .cont:has(>.panel){width:calc(100% - 16px)}
+  .marca{font-size:1.18rem}
+  .marca svg{width:31px;height:31px}
+  .barra .marca{font-size:.98rem}
+  .barra .btn{padding:8px 13px;font-size:.92rem}
+  .caja{padding:14px 5px}
+  .dia-c{height:54px;font-size:.97rem}
+  .dia-c small{font-size:10px}
+  .resumen{padding:22px 15px}
+  .paso button{width:48px;height:48px}
+  .paso input{width:54px;height:48px}
+  .fija p{font-size:.85rem}
+  .fija .btn{padding:10px 15px}
+}
+</style>
+
 </body>
 </html>
